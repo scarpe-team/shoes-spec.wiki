@@ -39,3 +39,7 @@ We'll need methods on the drawable proxies to query display information. It coul
 This is an odd category. Shoes-Spec test code definitely needs to send artificial events. But also, that's a perfectly legitimate thing for a non-test Shoes application to want to do. The most common reasons are accessibility and automation -- one application may want to control another for either of those reasons, or for a number of others.
 
 As such, an artificial event API is probably a good thing to expose to regular applications, not just test code.
+
+## Influences
+
+We're using Minitest directly. [Capybara](https://github.com/teamcapybara/capybara) is another significant influence on this DSL work.
