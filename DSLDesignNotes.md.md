@@ -40,6 +40,38 @@ This is an odd category. Shoes-Spec test code definitely needs to send artificia
 
 As such, an artificial event API is probably a good thing to expose to regular applications, not just test code.
 
+## Making it Rubyish
+
+I feel like Capybara's DSL isn't amazing for feeling natural and Ruby-like for a GUI. For instance:
+
+~~~
+# Capybara code
+fill_in('First Name', with: 'John')
+~~~
+
+That checks for a label matching 'First Name' and then fills it with the text. But for Shoes it seems far more natural to hold a reference to a queried object, something more like this-or-similar:
+
+~~~
+# Possible ShoesSpec API code
+edit_line(text: 'First Name').fill_with('John')
+~~~
+
+It's a bit more verbose. But I think in a good way. It would also allow using Shoes accessors that already exist:
+
+~~~
+# Possible ShoesSpec API code
+edit_line(text: 'First Name').text = 'John'
+~~~
+
+As well, the query syntax allows for checking in more different ways. Capybara *does* have some methods that work more like that:
+
+~~~
+# Capybara code
+find_field(id: 'my_field').value
+~~~
+
+It might make sense to allow an implicit query type on find/fill, but I suspect fuzzy text match (Capybara's default) isn't it.
+
 ## Influences
 
-We're using Minitest directly. [Capybara](https://github.com/teamcapybara/capybara) is another significant influence on this DSL work.
+We're using Minitest directly. [Capybara](https://github.com/teamcapybara/capybara) and its [DSL](https://github.com/teamcapybara/capybara#the-dsl) is another significant influence on this DSL work.
